@@ -81,22 +81,26 @@ def solve(in_path, out_path):
         heap = [(0, s)]
         push = heappush
         pop = heappop
+        adj_local = adj
+        dist_local = dist
+        stamp_local = stamp
+        targets_get = targets.get
         while heap:
             d, u = pop(heap)
-            if d != dist[u]:
+            if d != dist_local[u]:
                 continue
-            idxs = targets.get(u)
+            idxs = targets_get(u)
             if idxs is not None:
                 for i in idxs:
                     answers[i] = d
                 remaining -= 1
                 if remaining == 0:
                     break
-            for v, w in adj[u]:
+            for v, w in adj_local[u]:
                 nd = d + w
-                if stamp[v] != run_id or nd < dist[v]:
-                    stamp[v] = run_id
-                    dist[v] = nd
+                if stamp_local[v] != run_id or nd < dist_local[v]:
+                    stamp_local[v] = run_id
+                    dist_local[v] = nd
                     push(heap, (nd, v))
 
     with open(out_path, "w") as f:
